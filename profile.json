@@ -1,0 +1,43 @@
+{
+  "name": "Brij Bhushan Chaubey",
+  "handle": "brijbuilds",
+  "skills": [
+    "javascript", "typescript", "python", "node", "node.js", "react", "next.js", "nextjs",
+    "html", "css", "tailwind", "web", "full-stack", "fullstack", "frontend", "backend",
+    "api", "rest", "supabase", "convex", "firebase", "cloudflare", "fly.io",
+    "ai", "llm", "agent", "agents", "mcp", "openai", "gemini", "prompt", "rag",
+    "docs", "documentation", "bug", "fix", "test", "cli", "bot", "automation"
+  ],
+  "search": [
+    {
+      "label": "Good first issue",
+      "weight": 1.0,
+      "q": "is:issue is:open label:\"good first issue\" no:assignee created:>{since}"
+    },
+    {
+      "label": "Bounty",
+      "weight": 1.5,
+      "q": "is:issue is:open \"bounty\" in:title,body no:assignee created:>{since}"
+    },
+    {
+      "label": "Hackathon",
+      "weight": 1.3,
+      "q": "is:issue is:open \"hackathon\" in:title,body created:>{since}"
+    },
+    {
+      "label": "Paid gig",
+      "weight": 1.45,
+      "q": "is:issue is:open (\"paid\" OR \"reward\") in:title,body (javascript OR typescript OR python OR react OR \"ai\" OR agent) no:assignee created:>{since}"
+    },
+    {
+      "label": "Help wanted (web + AI)",
+      "weight": 1.0,
+      "q": "is:issue is:open label:\"help wanted\" (javascript OR typescript OR python OR next.js OR convex OR \"fly.io\") no:assignee created:>{since}"
+    }
+  ],
+  "lookbackHours": 72,
+  "maxPerQuery": 20,
+  "maxItems": 12,
+  "publishIssue": true,
+  "publishRepo": "brijbuilds/hackmas-scout"
+}
