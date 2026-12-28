@@ -73,7 +73,7 @@ The repo contains no secrets. `grep -r "ghp_\|github_pat_\|token" .` returns onl
 
 - No connector / restricted connector / missing scope: scan returns a clear error, dashboard shows a red pill and the setup URL.
 - One failing query does not stop the others; errors are listed in the digest.
-- Sprint sleeps when idle; the daily scheduler wakes the service and scans after 03:00 UTC (08:30 IST).
+- The Sprite sleeps when idle. The scheduler checks at every wake and every 15 minutes; once per UTC day after 03:00 UTC (08:30 IST) it runs the scan. A Sprite that stayed asleep catches up on its next wake.
 
 ## Notes on specs
 
