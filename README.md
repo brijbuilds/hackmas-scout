@@ -32,7 +32,7 @@ Built for **Fly.io Hack-mas 2026** (Dec 26, 2026 – Jan 1, 2027).
 
 | Hack-mas rule | How Sleigh Scout meets it |
 | --- | --- |
-| Runs on a Fly.io Sprite | `server.js` runs as a Sprite **service** on port 8080. Files, state and digests live on the Sprite's durable disk. It sleeps when idle and wakes on a request or the daily scan. |
+| Runs on a Fly.io Sprite | `server.js` runs as a Sprite **service** on port 8080. Files, state and digests live on the Sprite's durable disk. It sleeps when idle and wakes on a request; on wake it catches up on the daily scan if one is due. |
 | Uses at least one Sprites connector | **GitHub connector** is used for every API call: the 5 issue searches (read) and posting the digest issue (write). |
 | Key stays off the Sprite | The repo has **zero tokens**. The Sprite resolves the gateway URL with `sprite-env connectors find github` and calls `https://api.sprites.dev/v1/gateway/github/<connection_id>/<path>` with no `Authorization` header. Fly's gateway attaches the stored OAuth token. |
 
@@ -118,7 +118,7 @@ Everything lives in [`profile.json`](profile.json):
 - `lookbackHours`, `maxPerQuery`, `maxItems`.
 - `publishIssue` / `publishRepo` — set `publishIssue` to `false` to skip posting the digest issue.
 
-The daily scan runs once per UTC day after `SCOUT_HOUR_UTC` (default `3` = 08:30 IST).
+The daily scan runs once per UTC day after `SCOUT_HOUR_UTC` (default `3` = 08:30 IST), while the Sprite is awake. The scheduler checks at every wake and every 15 minutes, so a Sprite that was asleep catches up on its next request.
 
 ---
 
