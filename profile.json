@@ -27,7 +27,7 @@
     {
       "label": "Paid gig",
       "weight": 1.45,
-      "q": "is:issue is:open (\"paid\" OR \"reward\") in:title,body (javascript OR typescript OR python OR react OR \"ai\" OR agent) no:assignee created:>{since}"
+      "q": "is:issue is:open (paid OR reward) in:title,body (javascript OR typescript OR python OR react OR agent) no:assignee created:>{since}"
     },
     {
       "label": "Help wanted (web + AI)",
