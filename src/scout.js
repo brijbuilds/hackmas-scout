@@ -266,6 +266,11 @@ async function scan({ publish = true } = {}) {
         rawTotal += items.length;
         for (const issue of items) {
           if (issue.pull_request) continue;
+          // Never feed Sleigh Scout's own digest issues back into the digest.
+          if (profile.publishRepo && (
+            String(issue.repository_url || '').endsWith(`/repos/${profile.publishRepo}`) ||
+            String(issue.html_url || '').startsWith(`https://github.com/${profile.publishRepo}/`)
+          )) continue;
           results.push({ issue, source });
         }
       } catch (e) {
