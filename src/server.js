@@ -99,10 +99,9 @@ async function tick() {
 server.listen(PORT, HOST, async () => {
   console.log(`[sleigh-scout] Ugly Sweater dashboard on http://${HOST}:${PORT}`);
   const state = scout.loadState();
-  if (!state.lastDigest) {
-    console.log('[sleigh-scout] no digest yet, running first scan...');
-    setImmediate(tick);
-  }
+  if (!state.lastDigest) console.log('[sleigh-scout] no digest yet, running first scan...');
+  // Catch up on the daily scan at every wake: tick() is a no-op if today's digest already exists.
+  setImmediate(tick);
   setInterval(tick, 15 * 60 * 1000).unref();
 });
 
